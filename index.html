@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SoftGuate – Impulsamos negocios con software inteligente</title>
+  <meta name="description" content="SoftGuate desarrolla soluciones de software modernas que ayudan a las empresas a crecer, automatizar procesos y aumentar sus ventas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --black:  #060606;
+      --dark:   #0e0e0e;
+      --card:   #131313;
+      --border: rgba(255,255,255,0.07);
+      --white:  #ffffff;
+      --gray:   #777777;
+      --gray2:  #444444;
+      --accent: #00d4e8;
+      --accent2:#a78bfa;
+      --grad:   linear-gradient(130deg,#00d4e8 0%,#a78bfa 100%);
+      --glow:   0 0 32px rgba(0,212,232,0.18);
+      --r:14px;--r2:20px;
+      --ease:0.3s cubic-bezier(0.4,0,0.2,1);
+      --nav-scrolled: rgba(6,6,6,.92);
+      --shadow: 0 4px 24px rgba(0,0,0,.4);
+    }
+    /* ── LIGHT THEME ── */
+    [data-theme="light"] {
+      --black:  #f5f5f5;
+      --dark:   #ebebeb;
+      --card:   #ffffff;
+      --border: rgba(0,0,0,0.08);
+      --white:  #0f0f0f;
+      --gray:   #555555;
+      --gray2:  #999999;
+      --nav-scrolled: rgba(245,245,245,.95);
+      --shadow: 0 4px 24px rgba(0,0,0,.1);
+    }
+    [data-theme="light"] #cvs{opacity:.08}
+    [data-theme="light"] .hero-bg{background:
+      radial-gradient(ellipse 70% 55% at 50% -5%,rgba(0,212,232,.07) 0%,transparent 65%),
+      radial-gradient(ellipse 50% 45% at 85% 85%,rgba(167,139,250,.05) 0%,transparent 60%)}
+    [data-theme="light"] .hero-grid{background-image:
+      linear-gradient(rgba(0,0,0,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(0,0,0,.035) 1px,transparent 1px)}
+    [data-theme="light"] nav.scrolled{background:var(--nav-scrolled);border-color:rgba(0,0,0,.08)}
+    [data-theme="light"] .trust-strip{background:rgba(255,255,255,.6)}
+    [data-theme="light"] .dov{background:rgba(0,0,0,.35)}
+    [data-theme="light"] .drawer{background:rgba(245,245,245,.98);border-left-color:rgba(0,0,0,.08)}
+    [data-theme="light"] .drawer a{color:#888}
+    [data-theme="light"] .drawer a:hover{color:var(--white)}
+    [data-theme="light"] .srv{box-shadow:0 2px 12px rgba(0,0,0,.06)}
+    [data-theme="light"] .pcard{box-shadow:0 2px 12px rgba(0,0,0,.06)}
+    [data-theme="light"] .tcard{box-shadow:0 2px 12px rgba(0,0,0,.06)}
+    [data-theme="light"] .cinfo{box-shadow:0 2px 8px rgba(0,0,0,.05)}
+    [data-theme="light"] .code-body{background:#1e1e2e}
+    [data-theme="light"] .guar-inner{box-shadow:0 4px 24px rgba(0,0,0,.08)}
+    [data-theme="light"] .cta-box{box-shadow:0 4px 24px rgba(0,0,0,.08)}
+    [data-theme="light"] .burger{border-color:rgba(0,0,0,.12);background:rgba(0,0,0,.04);color:var(--white)}
+    [data-theme="light"] .burger:hover{border-color:rgba(0,212,232,.4);background:rgba(0,212,232,.06)}
+    [data-theme="light"] #stbtn{box-shadow:0 4px 16px rgba(0,212,232,.3)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .35s ease,color .35s ease}
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    ul{list-style:none}
+    ::-webkit-scrollbar{width:4px}
+    ::-webkit-scrollbar-track{background:var(--black)}
+    ::-webkit-scrollbar-thumb{background:var(--accent);border-radius:4px}
+    #cvs{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.3}
+
+    /* ── LAYOUT ── */
+    .wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+    .sec{padding:90px 0;position:relative}
+    .tag{display:inline-flex;align-items:center;gap:7px;padding:5px 14px;border-radius:50px;background:rgba(0,212,232,.07);border:1px solid rgba(0,212,232,.2);font-size:11px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+    .tag::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--accent);animation:pdot 2s infinite}
+    @keyframes pdot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.5)}}
+    .h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,6vw,64px);font-weight:800;line-height:1.06;letter-spacing:-1px;margin-bottom:18px}
+    .h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,4.5vw,46px);font-weight:700;line-height:1.1;margin-bottom:16px}
+    .gtext{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .sub{font-size:16px;color:var(--gray);line-height:1.75;max-width:540px}
+    .tc{text-align:center}.tc .sub{margin:0 auto}
+    .gline{width:48px;height:3px;background:var(--grad);border-radius:3px;margin:18px auto 0}
+    .gline.l{margin-left:0}
+    .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 28px;border-radius:50px;font-size:14px;font-weight:600;cursor:pointer;transition:var(--ease);border:none;position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+    .btn-p{background:var(--grad);color:#fff;box-shadow:0 6px 28px rgba(0,212,232,.22)}
+    .btn-p:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(0,212,232,.38)}
+    .btn-o{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.15)}
+    .btn-o:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+    .btn-w{background:rgba(255,255,255,.06);color:var(--white);border:1.5px solid rgba(255,255,255,.1)}
+    .btn-w:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+
+    /* ── NAV ── */
+    nav{position:fixed;top:0;left:0;right:0;z-index:1000;transition:var(--ease)}
+    nav.scrolled{background:var(--nav-scrolled);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+    .nav-inner{max-width:1140px;margin:0 auto;padding:0 20px;height:72px;display:flex;align-items:center;justify-content:space-between}
+    .nav-logo{display:flex;align-items:center;gap:12px}
+    .nav-logo img{height:54px;width:auto;border-radius:10px;object-fit:contain}
+    .nav-brand{font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:800;letter-spacing:.3px;line-height:1}
+    .nav-brand em{font-style:normal;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .nav-links{display:flex;align-items:center;gap:32px}
+    .nav-links a{font-size:14px;font-weight:500;color:var(--gray);transition:var(--ease);position:relative}
+    .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:var(--accent);transition:var(--ease)}
+    .nav-links a:hover{color:var(--white)}
+    .nav-links a:hover::after{width:100%}
+    .nav-cta{margin-left:8px}
+    /* Theme toggle */
+    .theme-btn{
+      width:40px;height:40px;border-radius:11px;
+      border:1.5px solid var(--border);
+      background:rgba(255,255,255,.04);
+      color:var(--gray);font-size:16px;
+      cursor:pointer;-webkit-tap-highlight-color:transparent;
+      display:flex;align-items:center;justify-content:center;
+      transition:var(--ease);margin-right:4px;flex-shrink:0;
+    }
+    .theme-btn:hover{color:var(--accent);border-color:rgba(0,212,232,.35);background:rgba(0,212,232,.06)}
+    .theme-btn i{transition:transform .4s cubic-bezier(0.4,0,0.2,1)}
+
+    /* Hamburger – modern icon button */
+    .burger{
+      display:none;align-items:center;justify-content:center;
+      width:46px;height:46px;border-radius:13px;
+      border:1.5px solid rgba(255,255,255,.1);
+      background:rgba(255,255,255,.04);
+      cursor:pointer;-webkit-tap-highlight-color:transparent;
+      color:var(--white);font-size:19px;
+      transition:var(--ease);
+    }
+    .burger:hover{border-color:rgba(0,212,232,.35);background:rgba(0,212,232,.07);color:var(--accent)}
+    .burger.open{border-color:rgba(0,212,232,.45);background:rgba(0,212,232,.1);color:var(--accent)}
+    .burger i{transition:transform .35s cubic-bezier(0.4,0,0.2,1)}
+    .drawer{position:fixed;top:0;right:0;bottom:0;width:min(300px,85vw);background:rgba(8,8,8,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-left:1px solid var(--border);z-index:999;display:flex;flex-direction:column;padding:90px 32px 40px;gap:8px;transform:translateX(100%);transition:transform 0.38s cubic-bezier(0.4,0,0.2,1)}
+    .drawer.open{transform:translateX(0)}
+    .dov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:998;opacity:0;pointer-events:none;transition:opacity .3s ease}
+    .dov.open{opacity:1;pointer-events:all}
+    .drawer a{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--gray);padding:12px 0;border-bottom:1px solid var(--border);transition:var(--ease)}
+    .drawer a:hover{color:var(--white);padding-left:8px}
+
+    /* ── HERO ── */
+    #inicio{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:72px}
+    .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% -5%,rgba(0,212,232,.1) 0%,transparent 65%),radial-gradient(ellipse 50% 45% at 85% 85%,rgba(167,139,250,.08) 0%,transparent 60%);pointer-events:none}
+    .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:56px 56px;pointer-events:none}
+    .hero-content{max-width:680px}
+    .typing-cur{display:inline-block;width:2.5px;height:.8em;background:var(--accent);margin-left:3px;vertical-align:middle;animation:blink 1s step-end infinite}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+    .hero-desc{font-size:clamp(15px,2.2vw,17px);color:var(--gray);line-height:1.75;margin-bottom:36px;max-width:500px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:52px}
+    .hero-stats{display:flex;gap:clamp(24px,5vw,48px);flex-wrap:wrap}
+    .stat-n{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,4vw,34px);font-weight:800}
+    .stat-l{font-size:12px;color:var(--gray);margin-top:2px}
+
+    /* ── TRUST STRIP ── */
+    .trust-strip{padding:22px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;z-index:2;background:rgba(0,0,0,.3)}
+    .trust-inner{display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,56px);flex-wrap:wrap;padding:0 20px}
+    .trust-item{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--gray);white-space:nowrap}
+    .trust-item i{font-size:16px;color:var(--accent)}
+
+    /* ── MARQUEE ── */
+    .mq-sec{padding:18px 0;border-bottom:1px solid var(--border);overflow:hidden;position:relative;z-index:2;width:100%;max-width:100vw}
+    .mq-track{display:flex;gap:40px;width:max-content;animation:mq 28s linear infinite;will-change:transform}
+    @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .mq-item{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:var(--gray2);white-space:nowrap;flex-shrink:0}
+    .mq-item i{font-size:15px;flex-shrink:0}
+
+    /* ── ABOUT ── */
+    #about{background:var(--dark)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+    .code-wrap{border-radius:var(--r2);overflow:hidden;border:1px solid var(--border);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+    .code-bar{display:flex;align-items:center;gap:7px;padding:11px 18px;background:rgba(255,255,255,.03);border-bottom:1px solid var(--border)}
+    .dot-r{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+    .dot-y{width:11px;height:11px;border-radius:50%;background:#febc2e}
+    .dot-g{width:11px;height:11px;border-radius:50%;background:#28c840}
+    .code-body{background:var(--card);padding:28px;font-family:'Courier New',monospace;font-size:clamp(11px,1.3vw,13px);line-height:1.9}
+    .ln{color:var(--gray2);margin-right:16px;user-select:none}
+    .kw{color:#c792ea}.fn{color:var(--accent)}.str{color:#c3e88d}.op{color:#89ddff}.cm{color:var(--gray2)}
+    .about-badge{display:flex;align-items:center;gap:16px;margin-top:24px;padding:18px 22px;background:var(--card);border:1px solid var(--border);border-radius:var(--r)}
+    .badge-icon{width:46px;height:46px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+    .badge-n{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:800}
+    .badge-l{font-size:13px;color:var(--gray);margin-top:1px}
+    .about-feats{display:flex;flex-direction:column;gap:16px;margin-top:24px}
+    .feat{display:flex;gap:14px;align-items:flex-start}
+    .feat-ic{width:40px;height:40px;border-radius:10px;flex-shrink:0;background:rgba(0,212,232,.07);border:1px solid rgba(0,212,232,.14);display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--accent)}
+    .feat h4{font-size:14px;font-weight:600;margin-bottom:3px}
+    .feat p{font-size:13px;color:var(--gray);line-height:1.6}
+
+    /* ── SERVICES ── */
+    .srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+    .srv{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:28px 22px;transition:var(--ease);position:relative;overflow:hidden;cursor:default}
+    .srv::after{content:'';position:absolute;inset:0;background:var(--grad);opacity:0;transition:var(--ease)}
+    .srv:hover{border-color:rgba(0,212,232,.25);transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.4),var(--glow)}
+    .srv:hover::after{opacity:.04}
+    .srv-ic{width:50px;height:50px;border-radius:14px;background:rgba(0,212,232,.07);border:1px solid rgba(0,212,232,.13);display:flex;align-items:center;justify-content:center;font-size:21px;color:var(--accent);margin-bottom:18px;transition:var(--ease);position:relative;z-index:1}
+    .srv:hover .srv-ic{background:var(--grad);color:#fff;border-color:transparent;box-shadow:var(--glow)}
+    .srv h3{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;margin-bottom:9px;position:relative;z-index:1}
+    .srv p{font-size:13px;color:var(--gray);line-height:1.7;position:relative;z-index:1}
+    .srv-arrow{margin-top:20px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--gray2);position:relative;z-index:1;transition:var(--ease)}
+    .srv:hover .srv-arrow{color:var(--accent)}
+    .srv-arrow i{font-size:11px;transition:transform var(--ease)}
+    .srv:hover .srv-arrow i{transform:translateX(4px)}
+
+    /* ── PROCESS ── */
+    #process{background:var(--dark)}
+    .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:52px;position:relative}
+    .process-grid::before{content:'';position:absolute;top:32px;left:12.5%;right:12.5%;height:1px;background:linear-gradient(90deg,transparent,rgba(0,212,232,.25),transparent);pointer-events:none}
+    .pstep{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:28px 20px;text-align:center;transition:var(--ease);position:relative}
+    .pstep:hover{border-color:rgba(0,212,232,.22);transform:translateY(-4px);box-shadow:var(--glow)}
+    .pstep-num{width:48px;height:48px;border-radius:14px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:800;margin:0 auto 18px;box-shadow:var(--glow)}
+    .pstep h4{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;margin-bottom:8px}
+    .pstep p{font-size:12px;color:var(--gray);line-height:1.65}
+
+    /* ── TECHNOLOGIES ── */
+    .tech-pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:52px}
+    .pillar{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:30px 26px;position:relative;overflow:hidden;transition:var(--ease)}
+    .pillar::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);transform:scaleX(0);transition:var(--ease);transform-origin:left}
+    .pillar:hover{border-color:rgba(0,212,232,.2);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+    .pillar:hover::before{transform:scaleX(1)}
+    .pillar-ic{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:18px}
+    .pillar h3{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;margin-bottom:10px}
+    .pillar p{font-size:13px;color:var(--gray);line-height:1.75;margin-bottom:0}
+    .tech-note{margin-top:18px;padding:22px 28px;background:var(--card);border:1px solid var(--border);border-radius:var(--r2);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .tech-note p{font-size:14px;color:var(--gray);max-width:520px;line-height:1.7}
+    .tech-note strong{color:var(--white)}
+
+    /* ── PORTFOLIO ── */
+    .port-banner{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,36px);flex-wrap:wrap;margin:28px 0 0;padding:14px 24px;background:rgba(0,212,232,.05);border:1px solid rgba(0,212,232,.15);border-radius:50px}
+    .port-banner span{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--gray)}
+    .port-banner span i{color:#4ade80;font-size:13px}
+    .port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
+    .pcard{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;transition:var(--ease);display:flex;flex-direction:column;position:relative}
+    .pcard:hover{border-color:rgba(0,212,232,.3);transform:translateY(-6px);box-shadow:0 24px 56px rgba(0,0,0,.5),var(--glow)}
+    .pcard-live{border-color:rgba(0,212,232,.22);box-shadow:0 0 0 1px rgba(0,212,232,.1)}
+    .pcard-live:hover{border-color:rgba(0,212,232,.5);box-shadow:0 24px 56px rgba(0,0,0,.5),0 0 0 2px rgba(0,212,232,.2),var(--glow)}
+    .pthumb{height:178px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .pthumb-icon{font-size:52px;transition:var(--ease);position:relative;z-index:1}
+    .pcard:hover .pthumb-icon{transform:scale(1.12)}
+    .pthumb img.pthumb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;z-index:0;transition:transform .5s ease}
+    .pcard:hover .pthumb-img{transform:scale(1.07)}
+    .pthumb-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65) 0%,rgba(0,212,232,.08) 100%);opacity:0;transition:var(--ease);display:flex;align-items:center;justify-content:center;z-index:2}
+    .pcard:hover .pthumb-ov{opacity:1}
+    .pthumb-ov-inner{display:flex;flex-direction:column;align-items:center;gap:8px;transform:translateY(8px);transition:transform .3s ease}
+    .pcard:hover .pthumb-ov-inner{transform:translateY(0)}
+    .pthumb-ov-inner span{font-size:13px;font-weight:700;color:#fff;letter-spacing:.3px}
+    .pstatus{position:absolute;top:12px;left:12px;z-index:3;display:flex;align-items:center;gap:5px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.1);padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;color:#fff}
+    .pstatus-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;animation:pdot 2s infinite}
+    .pstatus-soon{background:#f59e0b}
+    .pbody{padding:18px 20px 10px;flex:1}
+    .pcat{font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+    .pbody h3{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;margin-bottom:8px}
+    .pbody p{font-size:12px;color:var(--gray);line-height:1.65;margin-bottom:12px}
+    .pfeat-list{list-style:none;display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+    .pfeat-list li{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--gray)}
+    .pfeat-list li i{color:#4ade80;font-size:10px;flex-shrink:0}
+    .ptags{display:flex;flex-wrap:wrap;gap:5px}
+    .ptag{font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--gray2)}
+    .pfooter{padding:14px 20px 18px;border-top:1px solid var(--border)}
+    .pdemo{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--accent);transition:var(--ease);opacity:.8;position:relative}
+    .pdemo::after{content:'';position:absolute;inset:-14px -20px;z-index:1}
+    .pdemo i{font-size:10px;transition:transform var(--ease)}
+    .pdemo:hover{opacity:1;gap:9px}
+    .pdemo:hover i{transform:translateX(3px)}
+    .pdemo-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 18px;background:var(--grad);color:#fff;font-size:13px;font-weight:700;border-radius:10px;transition:var(--ease);position:relative;z-index:2}
+    .pdemo-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,212,232,.35);color:#fff}
+    .pdemo-btn i{font-size:12px}
+    .port-bottom-cta{margin-top:40px;padding:28px 32px;background:var(--card);border:1px solid var(--border);border-radius:var(--r2);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .port-bottom-cta p{font-size:14px;color:var(--gray);max-width:480px;line-height:1.7}
+    .port-bottom-cta strong{color:var(--white)}
+    @media(max-width:768px){
+      .port-banner{gap:12px;padding:12px 16px;border-radius:16px}
+      .port-bottom-cta{flex-direction:column;gap:14px;padding:22px 20px}
+      .port-bottom-cta .btn{width:100%;justify-content:center}
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials{background:var(--dark)}
+    .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+    .tcard{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:28px;transition:var(--ease)}
+    .tcard:hover{border-color:rgba(0,212,232,.2);transform:translateY(-4px);box-shadow:var(--glow)}
+    .tstars{display:flex;gap:3px;margin-bottom:16px}
+    .tstars i{color:#f59e0b;font-size:14px}
+    .tcard blockquote{font-size:14px;color:var(--gray);line-height:1.75;margin-bottom:20px;font-style:italic}
+    .tcard blockquote::before{content:'"';font-size:32px;color:var(--accent);font-style:normal;line-height:.5;display:block;margin-bottom:10px;opacity:.6}
+    .tauthor{display:flex;align-items:center;gap:12px}
+    .tavatar{width:42px;height:42px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;flex-shrink:0}
+    .tname{font-size:14px;font-weight:600}
+    .trole{font-size:11px;color:var(--gray);margin-top:2px}
+
+    /* ── GUARANTEES ── */
+    #guarantees{padding:72px 0}
+    .guar-inner{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:clamp(32px,5vw,56px);position:relative;overflow:hidden}
+    .guar-inner::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,232,.06),rgba(167,139,250,.03) 50%,transparent 70%);pointer-events:none}
+    .guar-title{text-align:center;margin-bottom:44px}
+    .guar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .guar{text-align:center;padding:24px 16px;border:1px solid var(--border);border-radius:var(--r);transition:var(--ease)}
+    .guar:hover{border-color:rgba(0,212,232,.22);background:rgba(0,212,232,.03)}
+    .guar-ic{width:56px;height:56px;border-radius:16px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:24px}
+    .guar h4{font-size:14px;font-weight:700;margin-bottom:6px}
+    .guar p{font-size:12px;color:var(--gray);line-height:1.6}
+
+    /* ── CONTACT ── */
+    #contact{background:var(--dark)}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+    .cinfo-cards{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+    .cinfo{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px 20px;transition:var(--ease)}
+    .cinfo:hover{border-color:rgba(0,212,232,.2)}
+    .cic{width:40px;height:40px;border-radius:10px;flex-shrink:0;background:rgba(0,212,232,.07);border:1px solid rgba(0,212,232,.13);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--accent)}
+    .cinfo h4{font-size:11px;color:var(--gray);margin-bottom:2px;font-weight:500}
+    .cinfo p{font-size:14px;font-weight:500}
+    .cform{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:clamp(24px,4vw,36px)}
+    .cform h3{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;margin-bottom:6px}
+    .cform .sub2{font-size:13px;color:var(--gray);margin-bottom:24px}
+    .fg{margin-bottom:16px}
+    .fg label{display:block;font-size:12px;font-weight:500;color:var(--gray);margin-bottom:6px}
+    .fg input,.fg textarea,.fg select{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-size:14px;color:var(--white);font-family:'Inter',sans-serif;transition:var(--ease);outline:none;-webkit-appearance:none;appearance:none}
+    .fg input:focus,.fg textarea:focus,.fg select:focus{border-color:rgba(0,212,232,.35);background:rgba(0,212,232,.03);box-shadow:0 0 0 3px rgba(0,212,232,.07)}
+    .fg textarea{resize:vertical;min-height:110px}
+    .fg select option{background:var(--dark)}
+    .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .fsub{width:100%;padding:14px;background:var(--grad);border:none;border-radius:10px;color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:var(--ease);font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px}
+    .fsub:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(0,212,232,.3)}
+
+    /* ── FOOTER ── */
+    footer{border-top:1px solid var(--border);padding:44px 0 28px;position:relative;z-index:2}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+    .fbrand p{font-size:13px;color:var(--gray);line-height:1.75;margin:14px 0 20px}
+    .fsocials{display:flex;gap:10px}
+    .fsoc{width:38px;height:38px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--gray);transition:var(--ease)}
+    .fsoc:hover{background:var(--grad);color:#fff;border-color:transparent;transform:translateY(-3px)}
+    .fcol h5{font-size:13px;font-weight:600;margin-bottom:16px}
+    .fcol a{display:block;font-size:13px;color:var(--gray);margin-bottom:10px;transition:var(--ease)}
+    .fcol a:hover{color:var(--accent);padding-left:4px}
+    .fbot{border-top:1px solid var(--border);padding-top:24px;display:flex;align-items:center;justify-content:space-between}
+    .fbot p{font-size:12px;color:var(--gray)}
+
+    /* ── SCROLL TOP ── */
+    #stbtn{position:fixed;bottom:80px;right:24px;width:44px;height:44px;border-radius:12px;background:var(--grad);border:none;color:#fff;font-size:16px;cursor:pointer;z-index:999;opacity:0;transform:translateY(16px);transition:var(--ease);display:flex;align-items:center;justify-content:center;box-shadow:var(--glow)}
+    #stbtn.show{opacity:1;transform:translateY(0)}
+    #stbtn:hover{transform:translateY(-3px) scale(1.06)}
+
+    /* ── WHATSAPP FLOAT ── */
+    #wabtn{position:fixed;bottom:24px;right:24px;width:52px;height:52px;border-radius:16px;background:#25d366;border:none;color:#fff;font-size:24px;cursor:pointer;z-index:999;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 28px rgba(37,211,102,.45);transition:var(--ease);text-decoration:none}
+    #wabtn:hover{transform:translateY(-3px) scale(1.07);box-shadow:0 10px 36px rgba(37,211,102,.6)}
+    #wabtn::before{content:'💬 Estoy interesado en un proyecto';position:absolute;right:62px;background:#25d366;color:#fff;font-size:12px;font-weight:600;white-space:nowrap;padding:8px 14px;border-radius:10px;opacity:0;transition:opacity .25s ease;pointer-events:none;font-family:'Inter',sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+    #wabtn::after{content:'';position:absolute;right:58px;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:6px solid #25d366;opacity:0;transition:opacity .25s ease;pointer-events:none}
+    #wabtn:hover::before,#wabtn:hover::after{opacity:1}
+
+    /* ── RESPONSIVE ── */
+
+    /* Tablet grande */
+    @media(max-width:1024px){
+      .about-grid{grid-template-columns:1fr;gap:36px}
+      .contact-grid{grid-template-columns:1fr;gap:36px}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+      .tech-pillars{grid-template-columns:1fr 1fr}
+      .process-grid{grid-template-columns:1fr 1fr;gap:16px}
+      .process-grid::before{display:none}
+      .guar-grid{grid-template-columns:repeat(2,1fr)}
+      .tgrid{grid-template-columns:1fr 1fr}
+    }
+
+    /* Tablet / móvil grande */
+    @media(max-width:768px){
+      html,body{overflow-x:hidden;max-width:100vw}
+      .nav-links,.nav-cta{display:none}
+      .burger{display:flex}
+      .sec{padding:60px 0}
+      .h1{font-size:clamp(30px,8vw,48px)}
+      .h2{font-size:clamp(24px,6vw,38px)}
+      /* Hero */
+      .hero-content{max-width:100%}
+      .hero-desc{max-width:100%;font-size:15px}
+      .hero-actions{gap:10px}
+      .hero-actions .btn{padding:12px 22px;font-size:13px}
+      .hero-stats{gap:28px;margin-top:0}
+      /* Trust */
+      .trust-inner{
+        display:grid;grid-template-columns:1fr 1fr;
+        gap:12px 20px;justify-items:start;
+      }
+      /* Services */
+      .srv-grid{grid-template-columns:1fr}
+      /* Tech */
+      .tech-pillars{grid-template-columns:1fr}
+      .tech-note{flex-direction:column;gap:14px}
+      .tech-note .btn{width:100%;justify-content:center}
+      /* Portfolio */
+      .port-grid{grid-template-columns:1fr 1fr}
+      /* Process */
+      .process-grid{grid-template-columns:1fr 1fr}
+      /* Guarantees */
+      .guar-grid{grid-template-columns:1fr 1fr}
+      /* Testimonials */
+      .tgrid{grid-template-columns:1fr}
+      /* Form */
+      .frow{grid-template-columns:1fr}
+      /* Footer */
+      .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+      /* Marquee spacing */
+      .mq-track{gap:32px}
+      .mq-item{font-size:11px}
+      .mq-item i{font-size:14px}
+    }
+
+    /* Móvil pequeño */
+    @media(max-width:480px){
+      .wrap{padding:0 16px}
+      .sec{padding:52px 0}
+      .nav-inner{padding:0 16px}
+      .nav-logo img{height:42px}
+      .nav-brand{font-size:17px}
+      /* Hero */
+      .hero-stats{gap:18px}
+      .stat-n{font-size:26px}
+      .hero-actions{flex-direction:column;gap:10px}
+      .hero-actions .btn{width:100%;justify-content:center}
+      /* Portfolio */
+      .port-grid{grid-template-columns:1fr}
+      /* Guarantees */
+      .guar-grid{grid-template-columns:1fr 1fr}
+      /* Process */
+      .process-grid{grid-template-columns:1fr}
+      /* Trust: 1 col */
+      .trust-inner{grid-template-columns:1fr;gap:10px}
+      /* Footer */
+      .footer-grid{grid-template-columns:1fr}
+      .fbot{flex-direction:column;gap:8px;text-align:center}
+      /* Scroll top */
+      #stbtn{bottom:86px;right:16px;width:40px;height:40px;font-size:14px}
+      #wabtn{bottom:36px;right:16px;width:46px;height:46px;font-size:22px}
+      /* Drawer */
+      .drawer{padding:80px 24px 36px}
+      .drawer a{font-size:19px}
+      /* CTA box */
+      .cta-box{padding:36px 20px}
+      /* Cards full padding */
+      .tcard{padding:22px 18px}
+      .guar-inner{padding:28px 20px}
+    }
+
+    /* Touch feedback sin hover */
+    @media(hover:none){
+      .srv:active{transform:scale(.98)}
+      .pcard:active{transform:scale(.98)}
+      .btn:active{transform:scale(.97)}
+      .pdemo:active{opacity:1}
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="cvs"></canvas>
+<div class="dov" id="dov" onclick="closeDrawer()"></div>
+
+<!-- Drawer -->
+<div class="drawer" id="drawer">
+  <a href="#inicio" onclick="closeDrawer()">Inicio</a>
+  <a href="#about" onclick="closeDrawer()">Nosotros</a>
+  <a href="#services" onclick="closeDrawer()">Servicios</a>
+  <a href="#technologies" onclick="closeDrawer()">Tecnología</a>
+  <a href="#portfolio" onclick="closeDrawer()">Portafolio</a>
+  <a href="#testimonials" onclick="closeDrawer()">Clientes</a>
+  <a href="#contact" onclick="closeDrawer()">Contacto</a>
+  <div style="margin-top:16px">
+    <a href="#contact" onclick="closeDrawer()" class="btn btn-p" style="width:100%;justify-content:center">
+      <i class="fas fa-envelope"></i> Contáctanos
+    </a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#inicio" class="nav-logo">
+      <img id="navLogo" src="https://i.postimg.cc/V6ntSNFb/logo.png" alt="SoftGuate" />
+      <span class="nav-brand">Soft<em>Guate</em></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#about">Nosotros</a></li>
+      <li><a href="#services">Servicios</a></li>
+      <li><a href="#technologies">Tecnología</a></li>
+      <li><a href="#portfolio">Portafolio</a></li>
+      <li><a href="#testimonials">Clientes</a></li>
+      <li><a href="#contact">Contacto</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Cambiar tema">
+      <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+    <a href="#contact" class="btn btn-p nav-cta" style="padding:10px 22px;font-size:13px">
+      <i class="fas fa-envelope"></i> Contáctanos
+    </a>
+    <button class="burger" id="burger" onclick="toggleDrawer()" aria-label="Menú">
+      <i class="fas fa-bars-staggered" id="burgerIcon"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <h1 class="h1">
+        Impulsamos negocios<br>con <span class="gtext" id="typer">software inteligente</span><span class="typing-cur"></span>
+      </h1>
+      <p class="hero-desc">
+        Desarrollamos soluciones de software modernas que ayudan a las empresas a crecer, automatizar procesos y aumentar sus ventas.
+      </p>
+      <div class="hero-actions">
+        <a href="#services" class="btn btn-p"><i class="fas fa-rocket"></i> Ver Servicios</a>
+        <a href="#portfolio" class="btn btn-o"><i class="fas fa-eye"></i> Ver Demos</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-n gtext" data-count="50">0</div>
+          <div class="stat-l">Proyectos entregados</div>
+        </div>
+        <div>
+          <div class="stat-n gtext" data-count="30">0</div>
+          <div class="stat-l">Clientes satisfechos</div>
+        </div>
+        <div>
+          <div class="stat-n gtext" data-count="5">0</div>
+          <div class="stat-l">Años de experiencia</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TRUST STRIP ═══════════════ -->
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item"><i class="fas fa-shield-alt"></i> Código 100% tuyo</div>
+    <div class="trust-item"><i class="fas fa-clock"></i> Entrega puntual garantizada</div>
+    <div class="trust-item"><i class="fas fa-headset"></i> Soporte post-entrega incluido</div>
+    <div class="trust-item"><i class="fas fa-star"></i> Satisfacción garantizada</div>
+    <div class="trust-item"><i class="fas fa-lock"></i> Datos siempre seguros</div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="mq-sec">
+  <div class="mq-track">
+    <span class="mq-item"><i class="fas fa-chart-line" style="color:#00d4e8"></i>Sistemas de Ventas</span>
+    <span class="mq-item"><i class="fas fa-boxes-stacked" style="color:#a78bfa"></i>Control de Inventario</span>
+    <span class="mq-item"><i class="fas fa-globe" style="color:#38bdf8"></i>Desarrollo Web</span>
+    <span class="mq-item"><i class="fab fa-whatsapp" style="color:#25d366"></i>Chatbots WhatsApp</span>
+    <span class="mq-item"><i class="fas fa-gauge-high" style="color:#f59e0b"></i>Dashboards Empresariales</span>
+    <span class="mq-item"><i class="fas fa-users" style="color:#e879f9"></i>CRM Personalizado</span>
+    <span class="mq-item"><i class="fas fa-gears" style="color:#34d399"></i>Automatización de Procesos</span>
+    <span class="mq-item"><i class="fas fa-building" style="color:#818cf8"></i>Páginas Corporativas</span>
+    <span class="mq-item"><i class="fas fa-file-invoice-dollar" style="color:#fb923c"></i>Sistemas de Facturación</span>
+    <span class="mq-item"><i class="fas fa-bag-shopping" style="color:#f472b6"></i>Tiendas en Línea</span>
+    <span class="mq-item"><i class="fas fa-chart-line" style="color:#00d4e8"></i>Sistemas de Ventas</span>
+    <span class="mq-item"><i class="fas fa-boxes-stacked" style="color:#a78bfa"></i>Control de Inventario</span>
+    <span class="mq-item"><i class="fas fa-globe" style="color:#38bdf8"></i>Desarrollo Web</span>
+    <span class="mq-item"><i class="fab fa-whatsapp" style="color:#25d366"></i>Chatbots WhatsApp</span>
+    <span class="mq-item"><i class="fas fa-gauge-high" style="color:#f59e0b"></i>Dashboards Empresariales</span>
+    <span class="mq-item"><i class="fas fa-users" style="color:#e879f9"></i>CRM Personalizado</span>
+    <span class="mq-item"><i class="fas fa-gears" style="color:#34d399"></i>Automatización de Procesos</span>
+    <span class="mq-item"><i class="fas fa-building" style="color:#818cf8"></i>Páginas Corporativas</span>
+    <span class="mq-item"><i class="fas fa-file-invoice-dollar" style="color:#fb923c"></i>Sistemas de Facturación</span>
+    <span class="mq-item"><i class="fas fa-bag-shopping" style="color:#f472b6"></i>Tiendas en Línea</span>
+  </div>
+</div>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<section id="about" class="sec">
+  <div class="wrap">
+    <div class="about-grid">
+      <div data-aos="fade-right">
+        <div class="code-wrap">
+          <div class="code-bar">
+            <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+            <span style="margin-left:10px;font-size:11px;color:var(--gray)">softguate.js</span>
+          </div>
+          <div class="code-body">
+            <div><span class="ln">1</span><span class="cm">// Impulsamos tu negocio</span></div>
+            <div><span class="ln">2</span></div>
+            <div><span class="ln">3</span><span class="kw">const</span> <span class="fn">SoftGuate</span> <span class="op">=</span> <span class="op">{</span></div>
+            <div><span class="ln">4</span>&nbsp;&nbsp;mision: <span class="str">"Software inteligente"</span>,</div>
+            <div><span class="ln">5</span>&nbsp;&nbsp;servicios: [<span class="str">"Web"</span>, <span class="str">"APIs"</span>, <span class="str">"IA"</span>],</div>
+            <div><span class="ln">6</span>&nbsp;&nbsp;clientes: <span class="fn">satisfechos</span><span class="op">()</span>,</div>
+            <div><span class="ln">7</span><span class="op">}</span></div>
+            <div><span class="ln">8</span></div>
+            <div><span class="ln">9</span><span class="kw">async function</span> <span class="fn">crecer</span><span class="op">() {</span></div>
+            <div><span class="ln">10</span>&nbsp;&nbsp;<span class="kw">return</span> <span class="str">"¡Éxito garantizado!"</span></div>
+            <div><span class="ln">11</span><span class="op">}</span></div>
+          </div>
+        </div>
+        <div class="about-badge">
+          <div class="badge-icon">🚀</div>
+          <div>
+            <div class="badge-n gtext">+50</div>
+            <div class="badge-l">Proyectos completados exitosamente</div>
+          </div>
+        </div>
+      </div>
+      <div data-aos="fade-left">
+        <div class="tag">Sobre Nosotros</div>
+        <h2 class="h2">Experiencia técnica con <span class="gtext">visión de negocio</span></h2>
+        <p class="sub" style="margin-bottom:8px">Somos un equipo de desarrolladores especializados en tecnologías modernas. Combinamos experiencia técnica con visión de negocio para crear soluciones que generan resultados reales.</p>
+        <div class="gline l" style="margin-bottom:24px"></div>
+        <div class="about-feats">
+          <div class="feat">
+            <div class="feat-ic"><i class="fas fa-bolt"></i></div>
+            <div><h4>Calidad y Rendimiento</h4><p>Software eficiente, rápido y de alta calidad en cada proyecto que desarrollamos.</p></div>
+          </div>
+          <div class="feat">
+            <div class="feat-ic"><i class="fas fa-expand-arrows-alt"></i></div>
+            <div><h4>Soluciones Escalables</h4><p>Arquitecturas diseñadas para crecer junto con tu negocio sin limitaciones.</p></div>
+          </div>
+          <div class="feat">
+            <div class="feat-ic"><i class="fas fa-user-check"></i></div>
+            <div><h4>Adaptado a tu negocio</h4><p>Cada solución es personalizada a las necesidades reales de tu empresa.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SERVICES ═══════════════ -->
+<section id="services" class="sec">
+  <div class="wrap">
+    <div class="tc" data-aos="fade-up">
+      <div class="tag">Servicios</div>
+      <h2 class="h2">Todo lo que tu empresa<br><span class="gtext">necesita para crecer</span></h2>
+      <p class="sub">Portafolio completo de servicios de desarrollo de software para impulsar tu negocio.</p>
+      <div class="gline"></div>
+    </div>
+    <div class="srv-grid">
+      <div class="srv" data-aos="fade-up" data-aos-delay="40">
+        <div class="srv-ic"><i class="fas fa-laptop-code"></i></div>
+        <h3>Desarrollo Web</h3>
+        <p>Sistemas web personalizados, páginas modernas y responsivas con dashboards administrativos de alta eficiencia.</p>
+        <div class="srv-arrow">Conocer más <i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="srv" data-aos="fade-up" data-aos-delay="80">
+        <div class="srv-ic"><i class="fas fa-cogs"></i></div>
+        <h3>Software a Medida</h3>
+        <p>Aplicaciones empresariales personalizadas: sistemas administrativos, control de ventas e inventario adaptados a tu flujo.</p>
+        <div class="srv-arrow">Conocer más <i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="srv" data-aos="fade-up" data-aos-delay="120">
+        <div class="srv-ic"><i class="fas fa-plug"></i></div>
+        <h3>APIs e Integraciones</h3>
+        <p>Conexión entre sistemas, plataformas externas, pasarelas de pago y cualquier servicio que tu negocio necesite.</p>
+        <div class="srv-arrow">Conocer más <i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="srv" data-aos="fade-up" data-aos-delay="160">
+        <div class="srv-ic"><i class="fas fa-robot"></i></div>
+        <h3>Automatización y Chatbots</h3>
+        <p>Bots inteligentes para atención al cliente, generación de ventas e integración con WhatsApp y redes sociales.</p>
+        <div class="srv-arrow">Conocer más <i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="srv" data-aos="fade-up" data-aos-delay="200">
+        <div class="srv-ic"><i class="fas fa-chart-bar"></i></div>
+        <h3>Sistemas Empresariales</h3>
+        <p>CRM, gestión de clientes, control de ventas y reportes con análisis de datos para tomar mejores decisiones.</p>
+        <div class="srv-arrow">Conocer más <i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="srv" data-aos="fade-up" data-aos-delay="240">
+        <div class="srv-ic"><i class="fas fa-server"></i></div>
+        <h3>Infraestructura</h3>
+        <p>Configuración de servidores, hosting, dominios y despliegue profesional de aplicaciones en la nube.</p>
+        <div class="srv-arrow">Conocer más <i class="fas fa-arrow-right"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PROCESO ═══════════════ -->
+<section id="process" class="sec">
+  <div class="wrap">
+    <div class="tc" data-aos="fade-up">
+      <div class="tag">Cómo Trabajamos</div>
+      <h2 class="h2">Un proceso <span class="gtext">claro y transparente</span></h2>
+      <p class="sub">Sin sorpresas. Sabes exactamente qué pasa en cada etapa de tu proyecto.</p>
+      <div class="gline"></div>
+    </div>
+    <div class="process-grid">
+      <div class="pstep" data-aos="fade-up" data-aos-delay="40">
+        <div class="pstep-num">1</div>
+        <h4>Consulta Gratuita</h4>
+        <p>Escuchamos tu idea, entendemos tu negocio y definimos juntos el alcance del proyecto sin costo.</p>
+      </div>
+      <div class="pstep" data-aos="fade-up" data-aos-delay="100">
+        <div class="pstep-num">2</div>
+        <h4>Propuesta y Plan</h4>
+        <p>Recibes una propuesta detallada con cronograma, precio fijo y entregables claros. Sin letra pequeña.</p>
+      </div>
+      <div class="pstep" data-aos="fade-up" data-aos-delay="160">
+        <div class="pstep-num">3</div>
+        <h4>Desarrollo Ágil</h4>
+        <p>Desarrollamos con avances semanales. Puedes ver el progreso en tiempo real y dar feedback en cada etapa.</p>
+      </div>
+      <div class="pstep" data-aos="fade-up" data-aos-delay="220">
+        <div class="pstep-num">4</div>
+        <h4>Entrega y Soporte</h4>
+        <p>Entregamos tu sistema funcionando al 100%, con capacitación incluida y soporte post-entrega garantizado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TECHNOLOGIES ═══════════════ -->
+<section id="technologies" class="sec" style="background:var(--dark)">
+  <div class="wrap">
+    <div class="tc" data-aos="fade-up">
+      <div class="tag">Tecnología</div>
+      <h2 class="h2">Tecnología moderna<br><span class="gtext">para cada desafío</span></h2>
+      <p class="sub">Usamos las herramientas más actuales del mercado para garantizar soluciones robustas, seguras y escalables.</p>
+      <div class="gline"></div>
+    </div>
+    <div class="tech-pillars">
+      <div class="pillar" data-aos="fade-up" data-aos-delay="40">
+        <div class="pillar-ic" style="background:rgba(0,212,232,.08)">🌐</div>
+        <h3>Frontend Moderno</h3>
+        <p>Interfaces rápidas, responsivas y visualmente impactantes. Construimos experiencias de usuario que convierten visitantes en clientes, optimizadas en cualquier dispositivo.</p>
+      </div>
+      <div class="pillar" data-aos="fade-up" data-aos-delay="80">
+        <div class="pillar-ic" style="background:rgba(167,139,250,.08)">⚙️</div>
+        <h3>Backend Robusto</h3>
+        <p>Servidores y APIs de alta disponibilidad que soportan el crecimiento de tu negocio. Lógica sólida, segura y lista para escalar desde el primer día.</p>
+      </div>
+      <div class="pillar" data-aos="fade-up" data-aos-delay="120">
+        <div class="pillar-ic" style="background:rgba(56,189,248,.08)">🗄️</div>
+        <h3>Datos e Inteligencia</h3>
+        <p>Bases de datos optimizadas y reportes en tiempo real para tomar decisiones basadas en información real. Tus datos, seguros y siempre disponibles.</p>
+      </div>
+      <div class="pillar" data-aos="fade-up" data-aos-delay="160">
+        <div class="pillar-ic" style="background:rgba(96,165,250,.08)">☁️</div>
+        <h3>Cloud e Infraestructura</h3>
+        <p>Despliegue profesional en la nube con alta disponibilidad y monitoreo continuo. Tu aplicación funcionando 24/7 sin interrupciones.</p>
+      </div>
+    </div>
+    <div class="tech-note" data-aos="fade-up">
+      <p><strong>¿Por qué importa?</strong> Usar tecnología moderna significa menos errores, mayor velocidad y software que no queda obsoleto. Cada decisión técnica que tomamos está pensada para el éxito de tu negocio a largo plazo.</p>
+      <a href="#contact" class="btn btn-p" style="flex-shrink:0"><i class="fas fa-comments"></i> Consultanos</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PORTFOLIO ═══════════════ -->
+<section id="portfolio" class="sec">
+  <div class="wrap">
+    <div class="tc" data-aos="fade-up">
+      <div class="tag">Demos en Vivo</div>
+      <h2 class="h2">Sistemas listos para usar —<br><span class="gtext">tu workspace, tu negocio</span></h2>
+      <p class="sub">Crea tu cuenta, configura tu workspace y prueba todas las funciones. Sin tarjeta de crédito. Al terminar tu período de prueba, elige el plan que mejor se adapte.</p>
+      <div class="gline"></div>
+    </div>
+
+    <div class="port-banner" data-aos="fade-up" data-aos-delay="60">
+      <span><i class="fas fa-check-circle"></i> Crea tu workspace gratis</span>
+      <span><i class="fas fa-check-circle"></i> Período de prueba incluido</span>
+      <span><i class="fas fa-check-circle"></i> 100% funcional desde el día 1</span>
+      <span><i class="fas fa-check-circle"></i> Elige tu plan cuando estés listo</span>
+    </div>
+
+    <div class="port-grid">
+
+      <!-- LIVE DEMO: StockManager -->
+      <div class="pcard pcard-live" data-aos="fade-up" data-aos-delay="40">
+        <div class="pthumb" style="background:linear-gradient(135deg,#071a10,#0d1a24)">
+          <img class="pthumb-img" src="https://i.ibb.co/1Gj3K07F/Captura-de-pantalla-2026-03-30-200635.png" alt="StockManager" />
+          <div class="pstatus"><span class="pstatus-dot"></span> En vivo</div>
+          <div class="pthumb-ov">
+            <div class="pthumb-ov-inner">
+              <i class="fas fa-play-circle" style="color:#fff;font-size:36px;filter:drop-shadow(0 2px 8px rgba(0,212,232,.6))"></i>
+              <span>Entrar a la demo</span>
+            </div>
+          </div>
+        </div>
+        <div class="pbody">
+          <div class="pcat">Control de Inventario</div>
+          <h3>StockManager</h3>
+          <p>Control total de productos, entradas/salidas y alertas automáticas de stock bajo.</p>
+          <ul class="pfeat-list">
+            <li><i class="fas fa-check"></i> Dashboard con métricas en tiempo real</li>
+            <li><i class="fas fa-check"></i> Alertas automáticas de stock bajo</li>
+            <li><i class="fas fa-check"></i> Reportes exportables</li>
+          </ul>
+        </div>
+        <div class="pfooter">
+          <a href="https://contabilty-app.vercel.app/" target="_blank" rel="noopener" class="pdemo">Abrir aplicación <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <!-- SoftSales -->
+      <div class="pcard" data-aos="fade-up" data-aos-delay="80">
+        <div class="pthumb" style="background:linear-gradient(135deg,#0a1820,#0a1030)">
+          <span class="pthumb-icon">🛒</span>
+          <div class="pstatus" style="background:rgba(0,0,0,.55)"><span class="pstatus-dot pstatus-soon"></span> Próximamente</div>
+          <div class="pthumb-ov">
+            <div class="pthumb-ov-inner">
+              <i class="fas fa-eye" style="color:#fff;font-size:32px"></i>
+              <span>Ver detalles</span>
+            </div>
+          </div>
+        </div>
+        <div class="pbody">
+          <div class="pcat">Sistema de Ventas</div>
+          <h3>SoftSales</h3>
+          <p>Gestión completa de clientes, ventas y reportes con dashboard administrativo en tiempo real.</p>
+          <ul class="pfeat-list">
+            <li><i class="fas fa-check"></i> Facturación y cotizaciones digitales</li>
+            <li><i class="fas fa-check"></i> CRM integrado de clientes</li>
+            <li><i class="fas fa-check"></i> Reportes de ventas por período</li>
+          </ul>
+        </div>
+        <div class="pfooter">
+          <a href="#contact" class="pdemo">Solicitar demo personalizada <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <!-- FoodExpress -->
+      <div class="pcard" data-aos="fade-up" data-aos-delay="120">
+        <div class="pthumb" style="background:linear-gradient(135deg,#1a0d0a,#0d1020)">
+          <span class="pthumb-icon">🍔</span>
+          <div class="pstatus" style="background:rgba(0,0,0,.55)"><span class="pstatus-dot pstatus-soon"></span> Próximamente</div>
+          <div class="pthumb-ov">
+            <div class="pthumb-ov-inner">
+              <i class="fas fa-eye" style="color:#fff;font-size:32px"></i>
+              <span>Ver detalles</span>
+            </div>
+          </div>
+        </div>
+        <div class="pbody">
+          <div class="pcat">Web Restaurante</div>
+          <h3>FoodExpress</h3>
+          <p>Página moderna con menú digital interactivo y sistema de pedidos online para restaurantes.</p>
+          <ul class="pfeat-list">
+            <li><i class="fas fa-check"></i> Menú digital con fotos y precios</li>
+            <li><i class="fas fa-check"></i> Pedidos por WhatsApp automáticos</li>
+            <li><i class="fas fa-check"></i> Panel de administración de órdenes</li>
+          </ul>
+        </div>
+        <div class="pfooter">
+          <a href="#contact" class="pdemo">Solicitar demo personalizada <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <!-- SoftBot -->
+      <div class="pcard" data-aos="fade-up" data-aos-delay="160">
+        <div class="pthumb" style="background:linear-gradient(135deg,#0d0a1a,#1a0a18)">
+          <span class="pthumb-icon">🤖</span>
+          <div class="pstatus" style="background:rgba(0,0,0,.55)"><span class="pstatus-dot pstatus-soon"></span> Próximamente</div>
+          <div class="pthumb-ov">
+            <div class="pthumb-ov-inner">
+              <i class="fas fa-eye" style="color:#fff;font-size:32px"></i>
+              <span>Ver detalles</span>
+            </div>
+          </div>
+        </div>
+        <div class="pbody">
+          <div class="pcat">Chatbot IA</div>
+          <h3>SoftBot</h3>
+          <p>Bot inteligente para atención al cliente 24/7 con integración directa a WhatsApp.</p>
+          <ul class="pfeat-list">
+            <li><i class="fas fa-check"></i> Respuestas automáticas 24/7</li>
+            <li><i class="fas fa-check"></i> Integración WhatsApp + Instagram</li>
+            <li><i class="fas fa-check"></i> Panel de conversaciones y métricas</li>
+          </ul>
+        </div>
+        <div class="pfooter">
+          <a href="#contact" class="pdemo">Solicitar demo personalizada <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <!-- AdminPro -->
+      <div class="pcard" data-aos="fade-up" data-aos-delay="200">
+        <div class="pthumb" style="background:linear-gradient(135deg,#1a1a0a,#0d1a18)">
+          <span class="pthumb-icon">📊</span>
+          <div class="pstatus" style="background:rgba(0,0,0,.55)"><span class="pstatus-dot pstatus-soon"></span> Próximamente</div>
+          <div class="pthumb-ov">
+            <div class="pthumb-ov-inner">
+              <i class="fas fa-eye" style="color:#fff;font-size:32px"></i>
+              <span>Ver detalles</span>
+            </div>
+          </div>
+        </div>
+        <div class="pbody">
+          <div class="pcat">Dashboard Administrativo</div>
+          <h3>AdminPro</h3>
+          <p>Panel administrativo con estadísticas en tiempo real y control general del negocio.</p>
+          <ul class="pfeat-list">
+            <li><i class="fas fa-check"></i> KPIs y gráficas en tiempo real</li>
+            <li><i class="fas fa-check"></i> Gestión de usuarios y permisos</li>
+            <li><i class="fas fa-check"></i> Exportación de reportes PDF/Excel</li>
+          </ul>
+        </div>
+        <div class="pfooter">
+          <a href="#contact" class="pdemo">Solicitar demo personalizada <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <!-- BusinessSuite -->
+      <div class="pcard" data-aos="fade-up" data-aos-delay="240">
+        <div class="pthumb" style="background:linear-gradient(135deg,#0a0d1a,#180a1a)">
+          <span class="pthumb-icon">🏢</span>
+          <div class="pstatus" style="background:rgba(0,0,0,.55)"><span class="pstatus-dot pstatus-soon"></span> Próximamente</div>
+          <div class="pthumb-ov">
+            <div class="pthumb-ov-inner">
+              <i class="fas fa-eye" style="color:#fff;font-size:32px"></i>
+              <span>Ver detalles</span>
+            </div>
+          </div>
+        </div>
+        <div class="pbody">
+          <div class="pcat">Sistema Empresarial</div>
+          <h3>BusinessSuite</h3>
+          <p>Plataforma completa con clientes, ventas, inventario y reportes integrados en un solo sistema.</p>
+          <ul class="pfeat-list">
+            <li><i class="fas fa-check"></i> Módulos integrados en una sola plataforma</li>
+            <li><i class="fas fa-check"></i> Multi-usuario con roles y permisos</li>
+            <li><i class="fas fa-check"></i> Respaldos automáticos en la nube</li>
+          </ul>
+        </div>
+        <div class="pfooter">
+          <a href="#contact" class="pdemo">Solicitar demo personalizada <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="port-bottom-cta" data-aos="fade-up">
+      <p><strong>¿Cómo funciona?</strong> Crea tu cuenta, configura tu workspace con las funciones de tu negocio y explora durante tu período de prueba. Cuando estés convencido, elige tu plan — sin compromisos.</p>
+      <a href="#contact" class="btn btn-p" style="flex-shrink:0"><i class="fas fa-rocket"></i> Quiero mi sistema personalizado</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TESTIMONIALS ═══════════════ -->
+<section id="testimonials" class="sec">
+  <div class="wrap">
+    <div class="tc" data-aos="fade-up">
+      <div class="tag">Clientes</div>
+      <h2 class="h2">Lo que dicen <span class="gtext">nuestros clientes</span></h2>
+      <p class="sub">La confianza de nuestros clientes es nuestro mayor logro.</p>
+      <div class="gline"></div>
+    </div>
+    <div class="tgrid">
+      <div class="tcard" data-aos="fade-up" data-aos-delay="40">
+        <div class="tstars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <blockquote>SoftGuate transformó por completo la gestión de nuestra empresa. El sistema de ventas que desarrollaron redujo nuestros tiempos de facturación a la mitad y eliminó los errores manuales. El equipo es muy profesional y siempre disponible.</blockquote>
+        <div class="tauthor">
+          <div class="tavatar">C</div>
+          <div>
+            <div class="tname">Carlos Mendoza</div>
+            <div class="trole">Gerente General – Distribuidora El Norte</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard" data-aos="fade-up" data-aos-delay="100">
+        <div class="tstars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <blockquote>Contratamos a SoftGuate para nuestra página web y sistema de pedidos. El resultado superó nuestras expectativas. Los clientes pueden hacer pedidos desde WhatsApp y todo llega directo al sistema. Nuestras ventas online crecieron un 40%.</blockquote>
+        <div class="tauthor">
+          <div class="tavatar" style="background:linear-gradient(130deg,#f59e0b,#ef4444)">M</div>
+          <div>
+            <div class="tname">María Alejandra López</div>
+            <div class="trole">Propietaria – Restaurante La Fogata</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard" data-aos="fade-up" data-aos-delay="160">
+        <div class="tstars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <blockquote>El chatbot que implementaron para nuestra atención al cliente fue un cambio de juego. Ahora respondemos consultas las 24 horas sin contratar personal extra. La integración con WhatsApp funciona perfectamente. Totalmente recomendados.</blockquote>
+        <div class="tauthor">
+          <div class="tavatar" style="background:linear-gradient(130deg,#a78bfa,#06b6d4)">R</div>
+          <div>
+            <div class="tname">Roberto Castillo</div>
+            <div class="trole">Director Comercial – TechShop Guatemala</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ GUARANTEES ═══════════════ -->
+<section id="guarantees">
+  <div class="wrap">
+    <div class="guar-inner" data-aos="fade-up">
+      <div class="guar-title">
+        <div class="tag" style="margin-bottom:12px">Nuestro Compromiso</div>
+        <h2 class="h2">Por qué confiar en <span class="gtext">SoftGuate</span></h2>
+      </div>
+      <div class="guar-grid">
+        <div class="guar" data-aos="zoom-in" data-aos-delay="40">
+          <div class="guar-ic" style="background:rgba(0,212,232,.08);border:1px solid rgba(0,212,232,.15)">
+            <i class="fas fa-file-contract" style="color:var(--accent)"></i>
+          </div>
+          <h4>Contrato claro</h4>
+          <p>Todo por escrito. Precio fijo, plazos definidos y entregables acordados desde el inicio.</p>
+        </div>
+        <div class="guar" data-aos="zoom-in" data-aos-delay="80">
+          <div class="guar-ic" style="background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.15)">
+            <i class="fas fa-code-branch" style="color:var(--accent2)"></i>
+          </div>
+          <h4>Código 100% tuyo</h4>
+          <p>El código fuente es tuyo al 100%. Sin dependencias ni bloqueos con nosotros.</p>
+        </div>
+        <div class="guar" data-aos="zoom-in" data-aos-delay="120">
+          <div class="guar-ic" style="background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.15)">
+            <i class="fas fa-headset" style="color:#4ade80"></i>
+          </div>
+          <h4>Soporte incluido</h4>
+          <p>Soporte técnico post-entrega incluido. No te dejamos solo después de la entrega.</p>
+        </div>
+        <div class="guar" data-aos="zoom-in" data-aos-delay="160">
+          <div class="guar-ic" style="background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.15)">
+            <i class="fas fa-sync-alt" style="color:#fbbf24"></i>
+          </div>
+          <h4>Revisiones incluidas</h4>
+          <p>Ajustes y correcciones durante el desarrollo sin costos adicionales sorpresa.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section id="contact" class="sec">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div data-aos="fade-right">
+        <div class="tag">Contacto</div>
+        <h2 class="h2">Hablemos de tu <span class="gtext">próximo proyecto</span></h2>
+        <p class="sub">Estamos listos para escucharte. La consulta inicial es completamente gratuita.</p>
+        <div class="cinfo-cards">
+          <div class="cinfo">
+            <div class="cic"><i class="fas fa-envelope"></i></div>
+            <div><h4>Email</h4><p>contacto@softguate.com</p></div>
+          </div>
+          <div class="cinfo">
+            <div class="cic"><i class="fab fa-whatsapp"></i></div>
+            <div><h4>WhatsApp</h4><p>+502 9179-9966</p></div>
+          </div>
+          <div class="cinfo">
+            <div class="cic"><i class="fas fa-map-marker-alt"></i></div>
+            <div><h4>Ubicación</h4><p>Guatemala City, Guatemala</p></div>
+          </div>
+          <div class="cinfo">
+            <div class="cic"><i class="fas fa-clock"></i></div>
+            <div><h4>Horario</h4><p>Lun – Vie: 8:00am – 6:00pm</p></div>
+          </div>
+        </div>
+      </div>
+      <div data-aos="fade-left">
+        <div class="cform">
+          <h3>Envíanos un mensaje</h3>
+          <p class="sub2">Te respondemos en menos de 24 horas. Primera consulta gratis.</p>
+          <form id="cformEl" onsubmit="sendForm(event)">
+            <div class="frow">
+              <div class="fg"><label>Nombre</label><input type="text" placeholder="Tu nombre" required /></div>
+              <div class="fg"><label>Empresa</label><input type="text" placeholder="Tu empresa" /></div>
+            </div>
+            <div class="fg"><label>Email</label><input type="email" placeholder="tu@email.com" required /></div>
+            <div class="fg">
+              <label>Servicio de interés</label>
+              <select>
+                <option value="">Selecciona un servicio</option>
+                <option>Desarrollo Web</option>
+                <option>Software a Medida</option>
+                <option>APIs e Integraciones</option>
+                <option>Automatización y Chatbots</option>
+                <option>Sistemas Empresariales</option>
+                <option>Infraestructura</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="fg"><label>Mensaje</label><textarea placeholder="Cuéntanos sobre tu proyecto..."></textarea></div>
+            <button type="submit" class="fsub" id="fsub">
+              <i class="fas fa-envelope"></i> Enviar mensaje
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="fbrand">
+        <a href="#inicio" class="nav-logo" style="display:inline-flex">
+          <img id="footerLogo" src="https://i.postimg.cc/V6ntSNFb/logo.png" alt="SoftGuate" style="height:46px;border-radius:8px" />
+          <span class="nav-brand">Soft<em>Guate</em></span>
+        </a>
+        <p>Impulsamos negocios con software inteligente. Soluciones digitales modernas y escalables para empresas en Guatemala.</p>
+        <div class="fsocials">
+          <a href="https://www.instagram.com/soft.guate?igsh=bWtjbXA0NXFkdW5p&utm_source=qr" target="_blank" rel="noopener" class="fsoc"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.tiktok.com/@softguate.gt?_r=1&_t=ZS-94w9Ge7O5Js" target="_blank" rel="noopener" class="fsoc"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="fsoc"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="fsoc"><i class="fab fa-github"></i></a>
+          <a href="#" class="fsoc"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="fcol">
+        <h5>Servicios</h5>
+        <a href="#services">Desarrollo Web</a>
+        <a href="#services">Software a Medida</a>
+        <a href="#services">APIs e Integraciones</a>
+        <a href="#services">Automatización</a>
+        <a href="#services">Infraestructura</a>
+      </div>
+      <div class="fcol">
+        <h5>Empresa</h5>
+        <a href="#about">Sobre Nosotros</a>
+        <a href="#process">Cómo Trabajamos</a>
+        <a href="#portfolio">Portafolio</a>
+        <a href="#testimonials">Clientes</a>
+      </div>
+      <div class="fcol">
+        <h5>Contacto</h5>
+        <a href="mailto:contacto@softguate.com">contacto@softguate.com</a>
+        <a href="https://wa.me/5029179966" target="_blank" rel="noopener">+502 9179-9966</a>
+        <a href="#">Guatemala City, GT</a>
+        <a href="#">Lun – Vie: 24/7</a>
+      </div>
+    </div>
+    <div class="fbot">
+      <p>&copy; 2026 SoftGuate. Todos los derechos reservados.</p>
+      <p>Desarrollado con <span style="background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:600">innovación y tecnología de alto nivel</span></p>
+    </div>
+  </div>
+</footer>
+
+<button id="stbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Ir arriba">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<a id="wabtn" href="https://wa.me/5029179966?text=Hola%20SoftGuate%2C%20estoy%20interesado%20en%20un%20proyecto%20y%20me%20gustar%C3%ADa%20m%C3%A1s%20informaci%C3%B3n%20%F0%9F%91%8B" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({duration:650,once:true,offset:50,easing:'ease-out-cubic'});
+
+// ── THEME ──
+(function(){
+  const saved = localStorage.getItem('sg-theme') || 'dark';
+  applyTheme(saved);
+})();
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  const ic=document.getElementById('themeIcon');
+  if(ic) ic.className = t==='light' ? 'fas fa-moon' : 'fas fa-sun';
+  const logoSrc = t==='light' ? 'https://i.postimg.cc/X7Hg6p13/Mejorador20imagenes.png' : 'https://i.postimg.cc/V6ntSNFb/logo.png';
+  const nl=document.getElementById('navLogo'); if(nl) nl.src=logoSrc;
+  const fl=document.getElementById('footerLogo'); if(fl) fl.src=logoSrc;
+}
+function toggleTheme(){
+  const current=document.documentElement.getAttribute('data-theme')||'dark';
+  const next=current==='dark'?'light':'dark';
+  localStorage.setItem('sg-theme',next);
+  applyTheme(next);
+  // spin animation
+  const ic=document.getElementById('themeIcon');
+  if(ic){ic.style.transform='rotate(360deg)';setTimeout(()=>{ic.style.transform=''},400);}
+}
+
+// Navbar
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>50);
+  document.getElementById('stbtn').classList.toggle('show',window.scrollY>380);
+},{passive:true});
+
+// Drawer
+const drawer=document.getElementById('drawer'),dov=document.getElementById('dov'),burger=document.getElementById('burger');
+function toggleDrawer(){
+  const o=drawer.classList.toggle('open');
+  dov.classList.toggle('open',o);burger.classList.toggle('open',o);
+  document.body.style.overflow=o?'hidden':'';
+  const ic=document.getElementById('burgerIcon');
+  ic.className=o?'fas fa-xmark':'fas fa-bars-staggered';
+}
+function closeDrawer(){
+  drawer.classList.remove('open');dov.classList.remove('open');burger.classList.remove('open');
+  document.body.style.overflow='';
+  document.getElementById('burgerIcon').className='fas fa-bars-staggered';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+
+// Typing
+const phrases=['software inteligente','soluciones modernas','sistemas escalables','automatización IA'];
+let pi=0,ci=0,del=false;
+const tel=document.getElementById('typer');
+function type(){
+  const w=phrases[pi];
+  tel.textContent=del?w.slice(0,--ci):w.slice(0,++ci);
+  if(!del&&ci===w.length){del=true;return setTimeout(type,1700)}
+  if(del&&ci===0){del=false;pi=(pi+1)%phrases.length;return setTimeout(type,280)}
+  setTimeout(type,del?55:85);
+}
+setTimeout(type,900);
+
+// Counters
+const cobs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,target=+el.dataset.count;
+    let n=0;const step=Math.ceil(target/45);
+    const t=setInterval(()=>{n=Math.min(n+step,target);el.textContent=n+'+';if(n>=target)clearInterval(t)},28);
+    cobs.unobserve(el);
+  });
+},{threshold:0.5});
+document.querySelectorAll('[data-count]').forEach(c=>cobs.observe(c));
+
+// Form
+function sendForm(e){
+  e.preventDefault();
+  const btn=document.getElementById('fsub');
+  btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Enviando...';btn.disabled=true;
+  setTimeout(()=>{
+    btn.innerHTML='<i class="fas fa-check"></i> ¡Mensaje enviado!';
+    btn.style.background='linear-gradient(130deg,#22c55e,#16a34a)';
+    setTimeout(()=>{btn.innerHTML='<i class="fas fa-envelope"></i> Enviar mensaje';btn.style.background='';btn.disabled=false;document.getElementById('cformEl').reset()},2800);
+  },1400);
+}
+
+// Particles
+(function(){
+  const cvs=document.getElementById('cvs'),ctx=cvs.getContext('2d');
+  let W,H,pts=[];
+  const mob=window.innerWidth<768,COUNT=mob?25:55;
+  function resize(){W=cvs.width=window.innerWidth;H=cvs.height=window.innerHeight}
+  resize();
+  window.addEventListener('resize',resize,{passive:true});
+  function r(a,b){return a+Math.random()*(b-a)}
+  class P{
+    constructor(){this.reset()}
+    reset(){this.x=r(0,W);this.y=r(0,H);this.rad=r(.4,1.5);this.vx=r(-.16,.16);this.vy=r(-.16,.16);this.a=r(.2,.65);this.col=Math.random()>.5?'0,212,232':'167,139,250'}
+    step(){this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>W||this.y<0||this.y>H)this.reset()}
+    draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.rad,0,Math.PI*2);ctx.fillStyle=`rgba(${this.col},${this.a})`;ctx.fill()}
+  }
+  for(let i=0;i<COUNT;i++)pts.push(new P());
+  function lines(){
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<110){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(0,212,232,${.05*(1-d/110)})`;ctx.lineWidth=.4;ctx.stroke()}
+    }
+  }
+  let raf;
+  function loop(){ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.step();p.draw()});if(!mob)lines();raf=requestAnimationFrame(loop)}
+  loop();
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else loop()});
+})();
+</script>
+</body>
+</html>
